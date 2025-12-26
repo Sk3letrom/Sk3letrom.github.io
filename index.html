@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Portfólio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navegação -->
+    <nav>
+        <div class="container">
+            <div class="logo">Portfólio</div>
+            <ul>
+                <li><a href="#home" class="nav-link active" onclick="showSection('home')">Início</a></li>
+                <li><a href="#skills" class="nav-link" onclick="showSection('skills')">Skills</a></li>
+                <li><a href="https://github.com/Sk3letrom" class="nav-link" target="_blank">Projetos</a></li>
+                <li><a href="#certificates" class="nav-link" onclick="showSection('certificates')">Certificados</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Seção Início -->
+        <section id="home" class="active">
+            <div class="section-content hero">
+                <div class="profile-img">👤</div>
+                <h1>Olá, eu sou o Rafael</h1>
+                <p>Bem-vindo ao meu portfólio! Sou apaixonado por criar soluções inovadoras e transformar ideias em realidade através da programação. Com experiência em desenvolvimento de jogos, desktop e mobile, estou sempre em busca de novos desafios e oportunidades para crescer profissionalmente.</p>
+                <p>Aqui você encontrará meus projetos, habilidades técnicas e certificações que conquistei ao longo da minha jornada no mundo da tecnologia.</p>
+            </div>
+        </section>
+
+        <!-- Seção Skills -->
+        <section id="skills">
+            <div class="section-content">
+                <h2>Minhas Habilidades</h2>
+                <p>Tecnologias e ferramentas que domino:</p>
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <h3>C/C++</h3>
+                        <p>Desenvolvimento de jogos e aplicações low-level</p>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-card">
+                        <h3>Kotlin</h3>
+                        <p>Desenvolvimento de aplicações Android nativas</p>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 85%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Projetos -->
+        <section id="projects">
+            <div class="section-content">
+                <h2>Meus Projetos</h2>
+                <p>Confira alguns dos projetos que desenvolvi:</p>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <h3>🌐 Portfólio Pessoal</h3>
+                        <p>Site responsivo para apresentação profissional com animações e design moderno.</p>
+                        <div class="project-tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">CSS</span>
+                            <span class="tag">JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Certificados -->
+        <section id="certificates">
+            <div class="section-content">
+                <h2>Certificados</h2>
+                <p>Em breve...</p>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // Remove active de todas as seções
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Remove active de todos os links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+
+            // Adiciona active na seção selecionada
+            document.getElementById(sectionId).classList.add('active');
+
+            // Adiciona active no link correspondente
+            document.querySelector(`a[href="#${sectionId}"]`).classList.add('active');
+
+            // Scroll suave para o topo
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Animação das barras de progresso quando a seção de skills é exibida
+        document.addEventListener('DOMContentLoaded', function() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.querySelectorAll('.skill-progress').forEach(bar => {
+                            bar.style.width = bar.style.width;
+                        });
+                    }
+                });
+            });
+
+            const skillsSection = document.getElementById('skills');
+            if (skillsSection) {
+                observer.observe(skillsSection);
+            }
+        });
+    </script>
+</body>
+</html>
