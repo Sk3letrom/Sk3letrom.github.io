@@ -3,7 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meu Portfólio</title>
+    <meta name="description" content="Portfólio de Rafael - Desenvolvedor apaixonado por criar soluções inovadoras em jogos, desktop e mobile com experiência em C/C++, Kotlin e mais.">
+    <meta name="theme-color" content="#1a1a2e">
+    
+    <!-- Open Graph tags -->
+    <meta property="og:title" content="Rafael — Portfólio">
+    <meta property="og:description" content="Desenvolvedor apaixonado por criar soluções inovadoras em jogos, desktop e mobile.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sk3letrom.github.io/">
+    
+    <title>Rafael — Portfólio</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,7 +24,8 @@
             <ul>
                 <li><a href="#home" class="nav-link active" onclick="showSection('home')">Início</a></li>
                 <li><a href="#skills" class="nav-link" onclick="showSection('skills')">Skills</a></li>
-                <li><a href="https://github.com/Sk3letrom" class="nav-link" target="_blank">Projetos</a></li>
+                <!-- Link interno para seção de projetos (alternativa: href="https://github.com/Sk3letrom" target="_blank") -->
+                <li><a href="#projects" class="nav-link" onclick="showSection('projects')">Projetos</a></li>
                 <li><a href="#certificates" class="nav-link" onclick="showSection('certificates')">Certificados</a></li>
             </ul>
         </div>
@@ -24,9 +35,9 @@
         <!-- Seção Início -->
         <section id="home" class="active">
             <div class="section-content hero">
-                <div class="profile-img">👤</div>
+                <div class="profile-img" role="img" aria-label="Avatar de Rafael">👤</div>
                 <h1>Olá, eu sou o Rafael</h1>
-                <p>Bem-vindo ao meu portfólio! Sou apaixonado por criar soluções inovadoras e transformar ideias em realidade através da programação. Com experiência em desenvolvimento de jogos, desktop e mobile, estou sempre em busca de novos desafios e oportunidades para crescer profissionalmente.</p>
+                <p>Bem-vindo ao meu portfólio! Sou apaixonado por criar soluções inovadoras e transformar ideias em realidade através da programação. Com experiência em desenvolvimento de jogos (C/C++), aplicações desktop e mobile (Kotlin), estou sempre em busca de novos desafios e oportunidades para crescer profissionalmente.</p>
                 <p>Aqui você encontrará meus projetos, habilidades técnicas e certificações que conquistei ao longo da minha jornada no mundo da tecnologia.</p>
             </div>
         </section>
@@ -41,14 +52,14 @@
                         <h3>C/C++</h3>
                         <p>Desenvolvimento de jogos e aplicações low-level</p>
                         <div class="skill-bar">
-                            <div class="skill-progress" style="width: 90%"></div>
+                            <div class="skill-progress" data-width="90%"></div>
                         </div>
                     </div>
                     <div class="skill-card">
                         <h3>Kotlin</h3>
                         <p>Desenvolvimento de aplicações Android nativas</p>
                         <div class="skill-bar">
-                            <div class="skill-progress" style="width: 85%"></div>
+                            <div class="skill-progress" data-width="85%"></div>
                         </div>
                     </div>
                 </div>
@@ -71,6 +82,9 @@
                         </div>
                     </div>
                 </div>
+                <p style="margin-top: 2rem;">
+                    <a href="https://github.com/Sk3letrom" target="_blank" rel="noopener noreferrer" style="color: #a78bfa; text-decoration: underline;">Veja mais projetos no meu GitHub</a>
+                </p>
             </div>
         </section>
 
@@ -96,13 +110,14 @@
             });
 
             // Adiciona active na seção selecionada
-            document.getElementById(sectionId).classList.add('active');
+            const targetSection = document.getElementById(sectionId);
+            targetSection.classList.add('active');
 
             // Adiciona active no link correspondente
             document.querySelector(`a[href="#${sectionId}"]`).classList.add('active');
 
-            // Scroll suave para o topo
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            // Scroll suave para a seção
+            targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
         // Animação das barras de progresso quando a seção de skills é exibida
@@ -111,7 +126,10 @@
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
                         entry.target.querySelectorAll('.skill-progress').forEach(bar => {
-                            bar.style.width = bar.style.width;
+                            const width = bar.getAttribute('data-width');
+                            if (width) {
+                                bar.style.width = width;
+                            }
                         });
                     }
                 });
